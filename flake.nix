@@ -14,11 +14,19 @@
 
     rustTools = pkgs.rust-bin.stable.latest.default.override {
       extensions = ["rust-src" "rustfmt" "clippy"];
+      targets = [
+        "x86_64-unknown-linux-gnu"
+        "x86_64-pc-windows-gnu"
+      ];
     };
   in {
     devShells.${system}.default = pkgs.mkShell {
       buildInputs = with pkgs; [
         rustTools
+        pkg-config
+        openssl
+        pkgsCross.mingwW64.stdenv.cc
+        pkgsCross.mingwW64.windows.pthreads
       ];
     };
   };
